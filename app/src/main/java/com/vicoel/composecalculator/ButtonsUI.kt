@@ -13,18 +13,19 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.White
+
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import
+
 
 @Composable
-fun CalculatorButtonGrid(OnButtonClick: (String) -> Unit){
+fun CalculatorButtonGrid(onBttnClick: (String) -> Unit){
     val buttons = listOf(
         "AC", "%", "⌫", "÷",
         "7", "8", "9", "x",
@@ -42,7 +43,11 @@ fun CalculatorButtonGrid(OnButtonClick: (String) -> Unit){
     ) {
         items(buttons){ label ->
             if(label.isNotEmpty()){
-                CalculatorButton(label , onClick = { OnButtonClick() })
+                CalculatorButton(label , onClick = { onBttnClick(label) })
+            }
+            else{
+                println("erro tá aqui")
+
             }
 
         }
@@ -55,14 +60,14 @@ fun CalculatorButton(label:String , onClick: () -> Unit){
     Box(
         modifier = Modifier.size(75.dp)
         .background(if (label != "=") Color(0xFF1E88E5) else Color(0xFFFF9800))
-        .clickable(indication = null, interactionSource = { MutableInteractionSource() }) {onClick()}
+        .clickable(indication = null, interactionSource = remember { MutableInteractionSource() }) {onClick()}
             .padding(8.dp),
         contentAlignment = Alignment.Center
     ){
         Text(
             text = label,
-            color = White,
-            style = TextStyle(25.sp),
+            color = Color.White,
+            style = TextStyle(fontSize = 25.sp),
             fontWeight = FontWeight.Bold
         )
     }
